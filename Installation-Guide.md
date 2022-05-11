@@ -10,7 +10,7 @@ Die Installation sollte mit einer durchschnittlichen Internetverbindung ca. 20 M
 
 Um die Anwendung auf Ihrem Zielrechner zu installieren, benötigen Sie zunächst einmal einige Programme, die Ihnen helfen werden, andere Pakete zu installieren, oder die Anwendung zum Laufen zu bringen:
 
-* [Node](https://nodejs.org/en/download/) (v10.19.0+)
+* [Node](https://nodejs.org/en/download/) (v11+)
 * [npm](https://nodejs.org/en/download/) (v6.14.4+)
 * [MongoDB](https://www.mongodb.com/docs/manual/installation/)
 * [RabbitMQ](https://www.rabbitmq.com/download.html) + [STOMP Plugin](https://www.rabbitmq.com/stomp.html)
@@ -21,16 +21,17 @@ Prüfen Sie zunächst **npm** und **Node** auf Ihrem Rechner installiert sind
 
 ```bash
 $ node -v
-v10.19.0
+v11.2.0
 
 $ npm -v
 6.14.4
 ```
-Falls Sie eine Versionsnummer als Antwort erhalten, dann haben Sie Node schon auf Ihrem Rechner installiert und Sie können mit dem nächsten Kapitel weitermachen. Ansonsten folgt nun die Installation:
+Falls Sie eine Versionsnummer als Antwort erhalten die entweder gleich oder größer der hier dargestellten ist, dann haben Sie Node schon auf Ihrem Rechner installiert und Sie können mit dem nächsten Kapitel weitermachen. Ansonsten folgt nun die Installation:
 
 Geben Sie den folgenden Command in Ihr Terminal ein um Node+npm zu installieren.
 ```bash
-sudo apt install npm -y
+curl -fsSL https://deb.nodesource.com/setup_current.x | sudo -E bash -
+sudo apt-get install -y nodejs
 ```
 Geben Sie ggf. Ihr sudo-passwort ein und bestätigen weitere Eingaben mit einem Ja/Enter.
 Wenn die Installation fertig ist, geben Sie die Commands wie im Anfang beschrieben ein um zu überprüfen ob node richtig installiert wurde.
@@ -133,4 +134,108 @@ Um die App auszuführen müssen zunächst noch einige Packages installiert werde
 npm run installall
 ```
 
+# Applikation Konfigurieren
+
+## Konfigurationsdateien erstellen
+
+```bash
+cp ./backend/supervisor/default-config.yml ./backend/supervisor/config.yml && cp ./backend/game/default-config.yml ./backend/game/config.yml && touch ./frontend/.env
+```
+
+### Supervisor konfigurieren
+Der Supervisor benötigt einige Informationen die sie in der `./backend/supervisor/config.yml` mitgeben können. Dazu rufen Sie die Datei z. B. mit `nano` auf und editieren diese:
+```bash
+nano ./backend/supervisor/config.yml
+```
+Zum Testen können die meisten Werte so bleiben, lediglich die MongoDB- und Email Daten müssen angepasst werden.
+
+Im folgenden ist die Konfigurationsdatei erklärt:
+```yml
+api:
+  origin: <CORS-Origin des Frontends> (zum testen: http://localhost:3000)
+  port: <Port der API>
+
+hostLink:
+  hostAuthKey: <Schlüssel-Wert damit sich andere Hosts zum Supervisor verbinden können>
+  port: <Port des Host-links>
+
+# In der Produktion sollten Key, Zertifikat und Chain angegeben werden und use auf true gesetzt werden um die Applikation sicher zu machen
+tls: 
+  use: false
+  cert:
+    key: /etc/letsencrypt/live/privkey.pem
+    cert: /etc/letsencrypt/live/fullchain.pem
+    ca: /etc/letsencrypt/live/chain.pem
+
+auth:
+  salt: <Salt-String fürs Passwort-Hashing>
+  emailservice: <Nodemailer-Well-Known-Service-Name>
+  emailadress: <Email-Adresse>
+  emailsecret: <Email-Passwort>
+  cookiehost: <Cookie-Host> (Ihr Domainname, oder localhost fürs Testen)
+
+mongodb:
+  host: <Host der MongoDB> (127.0.0.1)
+  port: <Port der MongoDB> (27017)
+  user: <MongoDB User>
+  password: <MongoDB Password>
+  database: <Datenbank-Namen>
+```
+
+Wenn Sie alle Änderungen vorgenommen haben: Speichern Sie die Datei (Strg+O Enter, Strg+X).
+
+### Host Konfigurieren
+Der Host benötigt nun Informationen wie er sich mit RabbitMQ und dem Supervisor verbindet. Um die Config anzupassen editieren Sie die Konfiguration in `./backend/game/config.yml`:
+```
+nano ./backend/game/config.yml
+```
+
+Hierbei müssen Sie lediglich die Daten für RabbitMQ und MongoDB angeben und die nötigen Informationen für den supervisorLink eingeben die Sie in der Supervisor-Konfiguration vorgenommen haben:
+
+```yml
+name: <Name des Hosts, muss unique sein bei mehreren Hosts>
+
+supervisorLink:
+  url: <URL des Supervisors> (localhost>
+  port: <Port des Supervisors> (selber port wie in der Supervisor Config api.port)
+  tls: false (Wenn der Supervisor kein TLS benutzt, dann die Hosts auch nicht)
+  authKey: <Host-Link Key wie in der Supervisor Config gesetzt api.hostAuthKey>
+
+amqpAdapter:
+  url: <URL zum RabbitMQ-Server> (localhost)
+  port: <Port von RabbitMQ> (5672)
+  user: <RabbitMQ-User> (Wie vorhin angelegt)
+  password: <RabbitMQ-Passwort> (Wie vorhin angelegt)
+  serverExchange: <Beliebiger String als Name für den ServerExchange>
+  clientExchange: <Beliebiger String als Name für den ClientExchange>
+
+# Müssen die gleichen Informationen wie in der Supervisor-Config sein
+mongodb:
+  host: <Host der MongoDB> (127.0.0.1)
+  port: <Port der MongoDB> (27017)
+  user: <MongoDB User>
+  password: <MongoDB Password>
+  database: <Datenbank-Namen>
+```
+
+## Frontend .env editieren
+In der `.env`-Datei müssen 2 Werte hinzugefügt werden um sich erfolgreich mit dem Backend zu verbinden:
+```bash
+nano ./frontend/.env
+```
+
+Füllen Sie die Datei wie folgt:
+
+```
+REACT_APP_HOM_API=<Connection-String für die Supervisor API>
+REACT_APP_RABBITMQ=<Websocket Verbindung für RabbitMQ>
+```
+
+Beispiel:
+Sie verwenden kein TLS, Ihr hostname ist jeweils localhost und die Supervisor-API hat den port `43210`
+```
+REACT_APP_HOM_API=http://localhost:43210
+REACT_APP_RABBITMQ=ws://localhost:15673/ws
+```
+Falls TLS verwendet wird, hängen Sie jeweils ein `s`, hinten an das Protokoll (`https`, `wss`)
 
