@@ -4,7 +4,7 @@ Diese Anleitung wird Sie bei der gerechten Installation Ihrer Software begleiten
 
 Für diese Anleitung wurde das Betriebssystem **Linux Ubuntu-Server v20.04.4** verwendet und es wird empfohlen dieses Betriebssystem auf Ihrem Ziel-Rechner zu verwenden, um der Anleitung so nah wie möglich zu folgen. (Die Installation auf anderen Linux-Distributionen sollte nicht arg von dieser Anleitung abweichen, aber für eine Installation auf einem Windows-Rechner müssen einige Anwendungen anders installiert werden)
 
-Die Installation sollte mit einer durchschnittlichen Internetverbindung ca. 15 Minuten dauern, sofern Sie alles auf einem Rechner installieren werden.
+Die Installation sollte mit einer durchschnittlichen Internetverbindung ca. 20 Minuten dauern, sofern Sie alles auf einem Rechner installieren werden.
 
 # Abhängigkeiten installieren
 
