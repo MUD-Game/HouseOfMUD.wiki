@@ -67,6 +67,17 @@ sudo apt-get update
 sudo apt-get install -y mongodb-org
 ```
 
+###### MongoDB starten
+MongoDB ist soweit installiert, um den Server zu starten geben sie folgenden Befehl ein:
+```bash
+sudo systemctl start mongod
+```
+
+Sie können anschließend noch einmal verifizieren ob MongoDB gestartet ist:
+```bash
+sudo systemctl status mongod
+```
+
 
 
 
