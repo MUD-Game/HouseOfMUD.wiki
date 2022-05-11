@@ -78,6 +78,52 @@ Sie können anschließend noch einmal verifizieren ob MongoDB gestartet ist:
 sudo systemctl status mongod
 ```
 
+###### MongoDB Passwort erstellen
+Für die Kommunikation mit der Datenbank von außen bietet sich es an einen root user zu erstellen:
 
+Mit dem Server verbinden:
+```bash
+mongo
+```
+Neuen Nutzer anlegen (Statt [ROOT-Nutzer] und [ROOT-Passwort] tragen Sie Ihre gewünschten Daten ein und merken Sie sich diese:
+```bash
+use admin
+db.createUser(
+  {
+    user: "[ROOT-Nutzer]",
+    pwd: "[ROOT-Passwort]",
+    roles: [ { role: "userAdminAnyDatabase", db: "admin" } ]
+  }
+)
+```
+Mongo neu Starten
+```bash
+sudo systemctl restart mongod
+```
+
+## RabbitMQ
+
+###### RabbitMQ installieren
+```bash
+sudo apt install rabbitmq-server
+```
+
+###### neuen User erstellen
+```bash
+sudo rabbitmqctl add_user "[Rabbit-User]"
+```
+Ersetzen sie [Rabbit-User] mit ihrem gewünschten Nutzernamen und drücken Sie Enter. Sie werden nun nach einem Passwort gefragt, geben Sie Ihr gewünschtes Passwort ein und merken Sie sich dieses gut.
+
+###### STOMP Plugin aktivieren
+```bash
+sudo rabbitmq-plugins enable rabbitmq_stomp
+```
+
+# GitHub Repository klonen
+
+Gehen Sie in das Verzeichnis, indem Sie die Applikation installieren wollen und geben Sie folgenden Command ein:
+```bash
+git clone https://github.com/MUD-Game/HouseOfMUD.git .
+```
 
 
