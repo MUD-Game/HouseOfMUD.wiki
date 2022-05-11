@@ -41,7 +41,7 @@ Bei Problemen, oder falls Sie ein anderes Betriebssystem verwenden hilft ein Bli
 
 MongoDB wird als zentrale Datenbankanbindung genutzt. Sie können entweder einen eigenen MongoDB Server installieren, oder Sie nutzen für Testzwecke unsere Datenbank (Die Verbindungsdaten können Sie bei uns erfragen)
 
-#### MongoDB's public GPG Key importieren
+###### MongoDB's public GPG Key importieren
 ```bash
 $ wget -qO - https://www.mongodb.org/static/pgp/server-5.0.asc | sudo apt-key add -
 OK
@@ -52,17 +52,17 @@ Als Antwort sollte `OK` zurückkommen, falls nicht versuchen Sie folgendes Paket
 sudo apt-get install gnupg
 ```
 
-#### List-File für MongoDB erstellen
+###### List-File für MongoDB erstellen
 ```bash
 echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu focal/mongodb-org/5.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-5.0.list
 ```
 
-#### Lokale Packages neu laden
+###### Lokale Packages neu laden
 ```bash
 sudo apt-get update
 ```
 
-#### MongoDB Pakete installieren
+###### MongoDB Pakete installieren
 ```bash
 sudo apt-get install -y mongodb-org
 ```
