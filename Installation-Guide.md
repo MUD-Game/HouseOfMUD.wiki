@@ -239,3 +239,13 @@ REACT_APP_RABBITMQ=ws://localhost:15673/ws
 ```
 Falls TLS verwendet wird, hängen Sie jeweils ein `s`, hinten an das Protokoll (`https`, `wss`)
 
+# Applikation Starten
+
+## Konfigurationen Testen
+
+Um lokal die Konfigurationen zu testen, einfach den Befehl:
+```bash
+npm start
+```
+eingeben und warten bis alles gestartet ist. 
+Danach ist die Applikation im dev-mode unter Port 3000 erreichbar (localhost:3000)
