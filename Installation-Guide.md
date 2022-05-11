@@ -126,4 +126,11 @@ Gehen Sie in das Verzeichnis, indem Sie die Applikation installieren wollen und 
 git clone https://github.com/MUD-Game/HouseOfMUD.git .
 ```
 
+# Node Module installieren
+
+Um die App auszuführen müssen zunächst noch einige Packages installiert werden, gehe Sie dafür in das gleiche Verzeichnis in dem Sie das Repository geklont haben und geben Sie ein:
+```bash
+npm run installall
+```
+
 
