@@ -68,11 +68,6 @@ sudo apt-get update
 sudo apt-get install -y mongodb-org
 ```
 
-###### Eine ältere Version von MongoDB installieren (Bei manchen Virtualisierungssoftwares benötigt man eine ältere Version)
-```bash
-sudo apt-get install -y mongodb-org=5.0.8 mongodb-org-database=5.0.8 mongodb-org-server=5.0.8 mongodb-org-shell=5.0.8 mongodb-org-mongos=5.0.8 mongodb-org-tools=5.0.8
-```
-
 ###### MongoDB starten
 MongoDB ist soweit installiert, um den Server zu starten geben sie folgenden Befehl ein:
 ```bash
