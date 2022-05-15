@@ -173,6 +173,7 @@ auth:
   emailadress: <Email-Adresse>
   emailsecret: <Email-Passwort>
   cookiehost: <Cookie-Host> (Ihr Domainname, oder localhost fürs Testen)
+  rootpw: <Root-Passwort für das Admin-Panel auf der Webpage> 
 
 mongodb:
   host: <Host der MongoDB> (127.0.0.1)
@@ -249,3 +250,29 @@ npm start
 ```
 eingeben und warten bis alles gestartet ist. 
 Danach ist die Applikation im dev-mode unter Port 3000 erreichbar (localhost:3000)
+
+## Deployment
+
+### Frontend-Deployment
+Mit `npm start` wird lediglich ein Entwicklungs-Build erstellt, für ein Production-Build muss zunächst einmal das Frontend gebuildet werden. Gehen Sie hierfür ins `./frontend/`-Verzeichnis und führen Sie die folgende Befehle aus:
+```bash
+npm run build
+npm install serve -g
+serve -s build > logs.txt 2>&1 &
+```
+
+### Supervisor-Deployment
+
+Wechseln Sie in das `./backend/supervisor/`-Verzeichnis und geben Sie folgenden Befehl ein:
+```bash
+npm start > logs.txt 2>&1 &
+```
+
+### Host-Deployment
+
+Falls die Applikation zu groß wird, kann diese durch mehrere Hosts in die horizontale Skalieren. Sie können folgenden Schritt auf beliebig vielen Servern ausführen und wenn Sie die `./backend/game/config.yml` richtig Konfiguriert haben, verbinden sich die Hosts automatisch zum Supervisor sobald dieser am laufen ist.
+Gehen sie in das `./backend/game/`-Verzeichnis und geben Sie folgenden Befehl ein:
+```bash
+npm start > logs.txt 2>&1 &
+```
+
